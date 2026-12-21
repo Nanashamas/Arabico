@@ -1,0 +1,103 @@
+{
+  "engine": "keras_tuner.RandomSearch",
+  "keras_backend": "torch",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "max_trials": 8,
+  "max_epochs_per_trial": 10,
+  "early_stopping": {
+    "monitor": "val_loss",
+    "patience": 3,
+    "restore_best_weights": true
+  },
+  "elapsed_seconds": 8.5,
+  "best_val_loss": 0.601,
+  "best_val_accuracy": 1.0,
+  "best_hyperparameters": {
+    "learning_rate": 0.0005,
+    "dropout_rate": 0.4,
+    "dense_units": 64,
+    "num_hidden_layers": 1
+  },
+  "trials": [
+    {
+      "trial_id": "6",
+      "val_loss": 0.601,
+      "hyperparameters": {
+        "num_hidden_layers": 1,
+        "dense_units": 64,
+        "dropout_rate": 0.4,
+        "learning_rate": 0.0005
+      }
+    },
+    {
+      "trial_id": "2",
+      "val_loss": 0.6339,
+      "hyperparameters": {
+        "num_hidden_layers": 1,
+        "dense_units": 64,
+        "dropout_rate": 0.5,
+        "learning_rate": 0.0005
+      }
+    },
+    {
+      "trial_id": "5",
+      "val_loss": 1.0273,
+      "hyperparameters": {
+        "num_hidden_layers": 2,
+        "dense_units": 128,
+        "dropout_rate": 0.30000000000000004,
+        "learning_rate": 0.0001
+      }
+    },
+    {
+      "trial_id": "0",
+      "val_loss": 1.0583,
+      "hyperparameters": {
+        "num_hidden_layers": 2,
+        "dense_units": 64,
+        "dropout_rate": 0.30000000000000004,
+        "learning_rate": 0.0001
+      }
+    },
+    {
+      "trial_id": "7",
+      "val_loss": 1.0671,
+      "hyperparameters": {
+        "num_hidden_layers": 2,
+        "dense_units": 64,
+        "dropout_rate": 0.1,
+        "learning_rate": 0.0001
+      }
+    },
+    {
+      "trial_id": "4",
+      "val_loss": 1.0682,
+      "hyperparameters": {
+        "num_hidden_layers": 2,
+        "dense_units": 64,
+        "dropout_rate": 0.2,
+        "learning_rate": 0.0001
+      }
+    },
+    {
+      "trial_id": "1",
+      "val_loss": 1.0724,
+      "hyperparameters": {
+        "num_hidden_layers": 2,
+        "dense_units": 128,
+        "dropout_rate": 0.30000000000000004,
+        "learning_rate": 2e-05
+      }
+    },
+    {
+      "trial_id": "3",
+      "val_loss": 1.0999,
+      "hyperparameters": {
+        "num_hidden_layers": 2,
+        "dense_units": 64,
+        "dropout_rate": 0.5,
+        "learning_rate": 2e-05
+      }
+    }
+  ]
+}

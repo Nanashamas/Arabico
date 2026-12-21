@@ -1,0 +1,99 @@
+{
+  "benchmark_name": "ArabicDoc Intelligence Information Retrieval Benchmark (ADIRB-2026)",
+  "description": "Ground-truth evaluation benchmark for Arabic document search across Exact Lexical, Dense Semantic, and Hybrid ranking modes.",
+  "version": "1.0.0",
+  "queries": [
+    {
+      "query_id": "Q1",
+      "query": "الذكاء الاصطناعي والتعلم العميق",
+      "type": "exact_lexical",
+      "description": "Direct title and keyword search for artificial intelligence and deep learning",
+      "target_keywords": ["الذكاء الاصطناعي", "التعلم العميق", "الشبكات العصبية"],
+      "expected_document_titles": [
+        "الذكاء الاصطناعي والتعلم العميق",
+        "بحث متقدم في الذكاء الاصطناعي وتطبيقاته"
+      ]
+    },
+    {
+      "query_id": "Q2",
+      "query": "محاكاة القدرات الذهنية البشرية والشبكات العصبية الاصطناعية",
+      "type": "semantic_paraphrase",
+      "description": "Semantic paraphrase for cognitive simulation and artificial neural networks",
+      "target_keywords": ["محاكاة", "الذهنية", "البشرية", "الشبكات العصبية", "الذكاء"],
+      "expected_document_titles": [
+        "الذكاء الاصطناعي والتعلم العميق",
+        "بحث متقدم في الذكاء الاصطناعي وتطبيقاته"
+      ]
+    },
+    {
+      "query_id": "Q3",
+      "query": "معالجة اللغات الطبيعية وفهم النصوص العربية",
+      "type": "exact_lexical",
+      "description": "Direct search for Arabic natural language processing and text comprehension",
+      "target_keywords": ["اللغات الطبيعية", "معالجة", "النصوص العربية", "استرجاع"],
+      "expected_document_titles": [
+        "معالجة اللغات الطبيعية",
+        "تقرير مختلط معالجة اللغات الطبيعية",
+        "البحث الدلالي واسترجاع المعلومات"
+      ]
+    },
+    {
+      "query_id": "Q4",
+      "query": "تحليل المشاعر واستخلاص المعاني الدلالية والترجمة الآلية",
+      "type": "semantic_paraphrase",
+      "description": "Semantic conceptual query for NLP applications (sentiment, semantics, machine translation)",
+      "target_keywords": ["تحليل المشاعر", "الترجمة", "الدلالية", "المعاني", "اللغات"],
+      "expected_document_titles": [
+        "معالجة اللغات الطبيعية",
+        "تقرير مختلط معالجة اللغات الطبيعية",
+        "البحث الدلالي واسترجاع المعلومات"
+      ]
+    },
+    {
+      "query_id": "Q5",
+      "query": "التعرف الضوئي على الحروف العربية OCR والوثائق الممسوحة",
+      "type": "ocr_extracted",
+      "description": "Search targeting OCR pipelines, scanned PDFs, and optical character recognition",
+      "target_keywords": ["التعرف الضوئي", "الحروف", "الممسوحة", "OCR", "Tesseract"],
+      "expected_document_titles": [
+        "التعرف الضوئي على الحروف",
+        "وثيقة ممسوحة التعرف الضوئي على الحروف",
+        "تقرير مختلط معالجة اللغات الطبيعية"
+      ]
+    },
+    {
+      "query_id": "Q6",
+      "query": "استخراج النصوص من الصور والمستندات الورقية الرقمية",
+      "type": "semantic_paraphrase",
+      "description": "Paraphrase query for extracting text from images and digitized paper documents",
+      "target_keywords": ["استخراج النصوص", "الصور", "الورقية", "الممسوحة", "الضوئي"],
+      "expected_document_titles": [
+        "التعرف الضوئي على الحروف",
+        "وثيقة ممسوحة التعرف الضوئي على الحروف",
+        "تقرير مختلط معالجة اللغات الطبيعية"
+      ]
+    },
+    {
+      "query_id": "Q7",
+      "query": "البحث الدلالي واسترجاع المعلومات المتجهية",
+      "type": "exact_lexical",
+      "description": "Direct query on vector semantic search and information retrieval",
+      "target_keywords": ["البحث الدلالي", "استرجاع المعلومات", "المتجهات", "التضمين"],
+      "expected_document_titles": [
+        "البحث الدلالي واسترجاع المعلومات",
+        "ورقة علمية البحث الدلالي واسترجاع المعلومات"
+      ]
+    },
+    {
+      "query_id": "Q8",
+      "query": "التمثيل المتجهي للكلمات وحساب تشابه جيب التمام Cosine Similarity",
+      "type": "conceptual",
+      "description": "Technical query on vector embeddings and cosine similarity metric",
+      "target_keywords": ["التمثيل المتجهي", "جيب التمام", "تشابه", "التضمين", "Cosine"],
+      "expected_document_titles": [
+        "البحث الدلالي واسترجاع المعلومات",
+        "ورقة علمية البحث الدلالي واسترجاع المعلومات"
+      ]
+    }
+  ]
+}

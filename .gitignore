@@ -1,0 +1,51 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+
+# Secrets, Environment Variables & Credentials (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credentials*.json
+
+# Large Binary Model Weights (reproducible via training/train_retriever.py)
+# Preserves lightweight fine-tuned model configs in models/arabic_minilm_finetuned/*.json
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+models/paraphrase-multilingual-MiniLM-L12-v2/
+models/**/tokenizer.json
+
+# Private SQLite Databases, Uploaded Documents & Cached Embeddings
+storage/pdfs/*
+!storage/pdfs/.gitkeep
+storage/embeddings/*
+!storage/embeddings/.gitkeep
+storage/arabic_doc.db
+storage/arabic_doc.db-journal
+storage/arabic_doc.db-wal
+storage/arabic_doc.db-shm
+
+# Regenerable Raw Scraped Training Corpus (reproducible via training/prepare_arabic_corpus.py)
+data/training_docs/
+
+# Scratch, Caches & Temporary Files
+scratch/
+.cache/
+.pytest_cache/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

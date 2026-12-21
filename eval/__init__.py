@@ -1,0 +1,1 @@
+"""ArabicDoc Intelligence Evaluation Package"""

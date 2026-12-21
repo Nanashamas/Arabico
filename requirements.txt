@@ -1,0 +1,33 @@
+# ============================================================
+# ArabicDoc Intelligence - Dependencies
+# Python >= 3.13
+# ============================================================
+
+# Web Application Framework
+streamlit>=1.40.0
+
+# PDF Ingestion, Text Extraction & Page Rendering
+pymupdf>=1.24.0
+
+# Arabic OCR & Image Preprocessing (PNG, JPG, JPEG, WEBP, BMP, TIFF)
+winocr>=0.0.15
+pytesseract>=0.3.10
+pillow>=10.0.0
+opencv-python>=4.9.0
+
+# Arabic NLP & Embeddings
+sentence-transformers>=3.0.0
+torch>=2.2.0
+transformers>=4.40.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+
+# Data Management
+pandas>=2.2.0
+
+# Hyperparameter Tuning (Standalone Script: tuning/tune_hyperparameters.py)
+keras>=3.0.0
+keras-tuner>=1.4.7
+
+# Optional / Utility
+python-dotenv>=1.0.0

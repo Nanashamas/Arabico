@@ -1,0 +1,14 @@
+{
+  "model": "C:\\Users\\LENOVO\\Desktop\\ArabicDoc_Intelligence\\models\\arabic_minilm_finetuned",
+  "num_queries": 176,
+  "num_unique_passages": 81,
+  "recall_at_1": 0.608,
+  "recall_at_3": 0.7784,
+  "recall_at_5": 0.8409,
+  "mrr_at_10": 0.7071,
+  "avg_query_latency_ms": 27.05,
+  "corpus_encode_seconds": 3.93,
+  "eval_file": "C:\\Users\\LENOVO\\Desktop\\ArabicDoc_Intelligence\\training\\data\\test_pairs.jsonl",
+  "best_epoch": 2,
+  "training_seconds": 157.07
+}

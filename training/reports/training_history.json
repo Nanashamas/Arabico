@@ -1,0 +1,48 @@
+{
+  "base_model": "C:\\Users\\LENOVO\\Desktop\\ArabicDoc_Intelligence\\models\\paraphrase-multilingual-MiniLM-L12-v2",
+  "checkpoint_dir": "C:\\Users\\LENOVO\\Desktop\\ArabicDoc_Intelligence\\models\\arabic_minilm_finetuned",
+  "loss_function": "MultipleNegativesRankingLoss",
+  "hyperparameters": {
+    "learning_rate": 2e-05,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "batch_size": 8,
+    "epochs": 2,
+    "max_seq_length": 128,
+    "train_pairs_used": 160,
+    "device": "cpu"
+  },
+  "best_epoch": 2,
+  "total_training_seconds": 157.07,
+  "epochs": [
+    {
+      "epoch": 0,
+      "train_loss": null,
+      "val_recall_at_1": 0.6307,
+      "val_recall_at_3": 0.75,
+      "val_recall_at_5": 0.7841,
+      "val_mrr_at_10": 0.6961,
+      "checkpoint_saved": false
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.4419,
+      "epoch_seconds": 73.14,
+      "val_recall_at_1": 0.6364,
+      "val_recall_at_3": 0.7955,
+      "val_recall_at_5": 0.8523,
+      "val_mrr_at_10": 0.73,
+      "checkpoint_saved": true
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2605,
+      "epoch_seconds": 71.84,
+      "val_recall_at_1": 0.6591,
+      "val_recall_at_3": 0.8125,
+      "val_recall_at_5": 0.8636,
+      "val_mrr_at_10": 0.7475,
+      "checkpoint_saved": true
+    }
+  ]
+}

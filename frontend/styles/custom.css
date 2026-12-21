@@ -1,0 +1,672 @@
+/* ============================================================
+   Arabico — Premium Arabic-First AI Document Intelligence
+   Production Design System & Custom Application Shell
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Brand & Surface Palette */
+    --primary-burgundy: #5B1D2C;
+    --burgundy-hover: #3E121D;
+    --burgundy-subtle: rgba(91, 29, 44, 0.07);
+    --burgundy-border: rgba(91, 29, 44, 0.22);
+
+    --warm-beige: #D7C3AE;
+    --warm-beige-light: rgba(215, 195, 174, 0.26);
+    --warm-beige-border: #E7DDD3;
+
+    --canvas-bg: #FAF8F6;
+    --canvas-white: #FFFFFF;
+    --canvas-subtle: #F4EFEA;
+
+    --border-light: #EAE2DA;
+    --border-subtle: #F2ECE6;
+
+    --text-primary: #241C1E;
+    --text-secondary: #73686B;
+    --text-muted: #8E8285;
+
+    --dusty-blue-dark: #254E6B;
+    --dusty-blue-light: rgba(174, 196, 212, 0.26);
+
+    /* Spacing Scale (4px / 8px system) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    /* Radius Scale */
+    --radius-sm: 9px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-pill: 999px;
+
+    /* Elevation */
+    --shadow-xs: 0 1px 3px rgba(36, 28, 30, 0.04);
+    --shadow-sm: 0 4px 14px rgba(91, 29, 44, 0.05);
+    --shadow-md: 0 10px 30px rgba(91, 29, 44, 0.07);
+    --shadow-lg: 0 18px 44px rgba(91, 29, 44, 0.11);
+
+    /* Motion */
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 160ms;
+    --dur-base: 200ms;
+
+    /* Layout Widths */
+    --max-width-dashboard: 1200px;
+    --max-width-chat: 880px;
+}
+
+/* ============================================================
+   Remove Default Streamlit Chrome (Safely Preserving Controls)
+   ============================================================ */
+
+#MainMenu,
+footer,
+[data-testid="stStatusWidget"],
+[data-testid="stDeployButton"] {
+    visibility: hidden !important;
+    display: none !important;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 2.6rem !important;
+}
+
+/* Global Canvas, Full-Viewport Fit & Editorial Typography */
+html, body {
+    max-width: 100vw;
+    overflow-x: clip;
+}
+
+.stApp {
+    background-color: var(--canvas-bg) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    max-width: 100vw;
+    overflow-x: clip;
+}
+
+.main {
+    overflow-x: clip !important;
+}
+
+.main .block-container {
+    max-width: min(100%, var(--max-width-dashboard)) !important;
+    padding-top: clamp(0.65rem, 1.4vh, 1.15rem) !important;
+    padding-bottom: clamp(1.25rem, 2.5vh, 2.25rem) !important;
+    padding-inline: clamp(0.85rem, 2.4vw, 2.25rem) !important;
+}
+
+/* Center active conversation workspace at a comfortable editorial reading width */
+.main .block-container:has(.arabico-chat-shell-marker),
+.main .block-container:has(.arabico-sticky-composer-anchor) {
+    max-width: min(100%, 58rem) !important;
+}
+
+/* ============================================================
+   Refined Navigation Sidebar (Fluid Width + Independent Scroll)
+   ============================================================ */
+
+section[data-testid="stSidebar"] {
+    background-color: var(--canvas-white) !important;
+    border-inline-end: 1px solid var(--border-light) !important;
+    min-width: clamp(220px, 18vw, 256px) !important;
+    max-width: clamp(248px, 21vw, 280px) !important;
+}
+
+section[data-testid="stSidebar"] > div:first-child {
+    height: 100dvh;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: clamp(0.7rem, 1.4vh, 1rem) !important;
+    padding-inline: clamp(0.7rem, 1vw, 0.95rem) !important;
+    padding-bottom: 1.5rem !important;
+}
+
+/* Direction & Bidirectional Helpers */
+.lang-en {
+    direction: ltr;
+    text-align: start;
+    font-family: 'Inter', 'Cairo', -apple-system, sans-serif;
+}
+
+.lang-ar {
+    direction: rtl;
+    text-align: start;
+    font-family: 'Cairo', 'Inter', 'Segoe UI', Tahoma, sans-serif;
+}
+
+.arabic-rtl {
+    direction: rtl !important;
+    text-align: right !important;
+    unicode-bidi: plaintext;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif !important;
+}
+
+/* ============================================================
+   Brand Emblem & Surfaces
+   ============================================================ */
+
+.brand-emblem {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--primary-burgundy) 0%, var(--burgundy-hover) 100%);
+    color: #FFFFFF;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 21px;
+    box-shadow: 0 6px 16px rgba(91, 29, 44, 0.22);
+    flex-shrink: 0;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: var(--canvas-white);
+    border-color: var(--border-light) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--dur-base) var(--ease-smooth),
+                box-shadow var(--dur-base) var(--ease-smooth);
+}
+
+/* Auth Split-Screen & Card */
+.auth-hero-card {
+    background: var(--canvas-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: 32px 28px 26px 28px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 14px;
+}
+
+.auth-showcase-panel {
+    background: linear-gradient(155deg, #5B1D2C 0%, #3E121D 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-xl);
+    padding: 36px 32px;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Feature Cards with Subtle Lift */
+.arabico-feature-card {
+    background: var(--canvas-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 22px 20px;
+    box-shadow: var(--shadow-xs);
+    min-height: 152px;
+    transition: transform var(--dur-base) var(--ease-smooth),
+                border-color var(--dur-base) var(--ease-smooth),
+                box-shadow var(--dur-base) var(--ease-smooth);
+}
+
+.arabico-feature-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--warm-beige);
+    box-shadow: var(--shadow-md);
+}
+
+.arabico-floating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--primary-burgundy);
+    border: 1px solid rgba(91, 29, 44, 0.22);
+    border-radius: var(--radius-pill);
+    padding: 9px 20px;
+    font-family: 'Cairo', 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(91, 29, 44, 0.16);
+}
+
+/* Workspace Typography (Fluid Responsive Scale) */
+.workspace-title {
+    font-size: clamp(1.18rem, 1.02rem + 0.65vw, 1.48rem);
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.workspace-subtitle {
+    font-size: clamp(0.78rem, 0.74rem + 0.16vw, 0.86rem);
+    color: var(--text-secondary);
+    margin-top: 2px;
+    margin-bottom: 0;
+}
+
+/* Minimal Refined Badges */
+.badge-direct,
+.badge-ocr,
+.badge-mixed,
+.badge-score,
+.badge-page,
+.badge-match {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    line-height: 1.5;
+}
+
+.badge-direct {
+    background-color: #F3EFEA;
+    color: #463B3E;
+    border: 1px solid #E2D9CE;
+}
+
+.badge-ocr {
+    background-color: var(--dusty-blue-light);
+    color: var(--dusty-blue-dark);
+    border: 1px solid rgba(174, 196, 212, 0.65);
+}
+
+.badge-mixed {
+    background-color: var(--warm-beige-light);
+    color: #6B3B14;
+    border: 1px solid var(--warm-beige-border);
+}
+
+.badge-score {
+    font-weight: 700;
+    background-color: var(--burgundy-subtle);
+    color: var(--primary-burgundy);
+    border: 1px solid var(--burgundy-border);
+}
+
+.badge-page {
+    background-color: #F6F3EF;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+}
+
+.badge-match {
+    background-color: #F7F1E8;
+    color: var(--primary-burgundy);
+    border: 1px solid var(--warm-beige-border);
+}
+
+/* ============================================================
+   Natural Conversational Thread (User Bubbles + Open AI Reading)
+   ============================================================ */
+
+.arabico-user-row {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 4px 0 8px 0;
+}
+
+.arabico-user-row--spaced {
+    margin-top: clamp(16px, 2.4vh, 24px);
+    padding-top: clamp(12px, 1.8vh, 18px);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.arabico-user-bubble {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: fit-content;
+    max-width: min(84%, 42rem);
+    background: var(--canvas-white);
+    border: 1px solid var(--border-light);
+    border-radius: 20px 20px 6px 20px;
+    padding: clamp(9px, 1.1vh, 12px) clamp(14px, 1.4vw, 18px);
+    box-shadow: 0 2px 10px rgba(91, 29, 44, 0.045);
+}
+
+.arabico-user-text {
+    font-family: 'Cairo', 'Inter', -apple-system, sans-serif;
+    font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.65;
+    unicode-bidi: plaintext;
+    overflow-wrap: anywhere;
+}
+
+.arabico-user-mode {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--primary-burgundy);
+    background: var(--burgundy-subtle);
+    border: 1px solid var(--burgundy-border);
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+}
+
+.arabico-ai-turn {
+    width: 100%;
+    padding: 4px 2px 6px 2px;
+}
+
+.arabico-ai-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.arabico-ai-identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.arabico-ai-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--primary-burgundy) 0%, var(--burgundy-hover) 100%);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(91, 29, 44, 0.2);
+    flex-shrink: 0;
+}
+
+.arabico-ai-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.arabico-ai-meta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.arabico-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    background: var(--canvas-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+}
+
+.arabico-meta-time {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.arabico-ai-body {
+    font-family: 'Cairo', 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    font-size: clamp(0.95rem, 0.91rem + 0.22vw, 1.04rem);
+    line-height: 1.9;
+    color: var(--text-primary);
+    unicode-bidi: plaintext;
+    padding-inline-start: clamp(12px, 1.4vw, 16px);
+    border-inline-start: 2.5px solid var(--warm-beige);
+    overflow-wrap: anywhere;
+}
+
+.arabico-ai-body strong {
+    color: #1A1315;
+    font-weight: 700;
+}
+
+div[data-testid="stChatMessage"] {
+    background-color: transparent !important;
+    padding-block: 6px !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+mark, .qa-answer-highlight {
+    background-color: #FBE5A2 !important;
+    color: var(--text-primary) !important;
+    padding: 1px 5px !important;
+    border-radius: 4px !important;
+    font-weight: 700 !important;
+}
+
+.cosine-notice-bar {
+    background: var(--canvas-subtle);
+    border: 1px solid var(--border-light);
+    border-inline-start: 3px solid var(--primary-burgundy);
+    border-radius: var(--radius-sm);
+    padding: 9px 13px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.extracted-text-box {
+    background: #FDFCFB;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: clamp(12px, 1.5vw, 18px);
+    max-height: clamp(240px, 52dvh, 540px);
+    overflow-y: auto;
+    font-size: clamp(0.88rem, 0.85rem + 0.15vw, 0.94rem);
+    line-height: 1.85;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   Buttons, Inputs & Accessible Focus States
+   ============================================================ */
+
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primary"] {
+    background-color: var(--primary-burgundy) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary-burgundy) !important;
+    border-radius: var(--radius-md) !important;
+    font-weight: 600 !important;
+    transition: background-color var(--dur-fast) var(--ease-smooth),
+                border-color var(--dur-fast) var(--ease-smooth),
+                transform var(--dur-fast) var(--ease-smooth) !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stFormSubmitButton > button[kind="primary"]:hover {
+    background-color: var(--burgundy-hover) !important;
+    border-color: var(--burgundy-hover) !important;
+    transform: translateY(-1px);
+}
+
+.stButton > button[kind="secondary"],
+.stFormSubmitButton > button[kind="secondary"] {
+    background-color: var(--canvas-white) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--radius-md) !important;
+    font-weight: 500 !important;
+    transition: background-color var(--dur-fast) var(--ease-smooth),
+                border-color var(--dur-fast) var(--ease-smooth),
+                color var(--dur-fast) var(--ease-smooth) !important;
+}
+
+.stButton > button[kind="secondary"]:hover,
+.stFormSubmitButton > button[kind="secondary"]:hover {
+    background-color: var(--canvas-subtle) !important;
+    border-color: var(--warm-beige) !important;
+    color: var(--primary-burgundy) !important;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary-burgundy) !important;
+    outline-offset: 2px !important;
+}
+
+/* Refined Native Inputs, Tabs & Expanders (Remove Generic Streamlit Chrome) */
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div {
+    border-color: var(--border-light) !important;
+    border-radius: var(--radius-sm) !important;
+    background-color: var(--canvas-white) !important;
+    transition: border-color var(--dur-fast) var(--ease-smooth),
+                box-shadow var(--dur-fast) var(--ease-smooth) !important;
+}
+
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within {
+    border-color: var(--primary-burgundy) !important;
+    box-shadow: 0 0 0 2px rgba(91, 29, 44, 0.12) !important;
+}
+
+div[data-testid="stTabs"] button[role="tab"] {
+    font-weight: 600 !important;
+    color: var(--text-secondary) !important;
+    transition: color var(--dur-fast) var(--ease-smooth) !important;
+}
+
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+    color: var(--primary-burgundy) !important;
+}
+
+div[data-testid="stExpander"] {
+    border-color: var(--border-light) !important;
+    border-radius: var(--radius-md) !important;
+    background-color: var(--canvas-white) !important;
+}
+
+/* ============================================================
+   Signature Pill Composer (Home) & Sticky Bottom Composer (Chat)
+   ============================================================ */
+
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.arabico-pill-bar-anchor) {
+    background: var(--canvas-white) !important;
+    border: 1px solid var(--warm-beige-border) !important;
+    border-radius: var(--radius-pill) !important;
+    box-shadow: var(--shadow-md) !important;
+    padding: 6px 14px !important;
+    transition: border-color var(--dur-base) var(--ease-smooth),
+                box-shadow var(--dur-base) var(--ease-smooth) !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.arabico-pill-bar-anchor):focus-within {
+    border-color: var(--primary-burgundy) !important;
+    box-shadow: 0 12px 34px rgba(91, 29, 44, 0.13) !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.arabico-pill-bar-anchor) input[type="text"],
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.arabico-pill-bar-anchor) div[data-baseweb="input"],
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.arabico-pill-bar-anchor) div[data-baseweb="base-input"] {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.arabico-sticky-composer-anchor) {
+    position: sticky !important;
+    bottom: clamp(0.45rem, 1vh, 0.8rem) !important;
+    z-index: 40 !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--warm-beige-border) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 -4px 24px rgba(91, 29, 44, 0.07), 0 8px 22px rgba(91, 29, 44, 0.06) !important;
+    margin-top: clamp(12px, 2vh, 20px) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Slim Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #D9CFC6;
+    border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #B8ABA0;
+}
+
+/* ============================================================
+   Responsive & Reduced Motion Safeguards
+   ============================================================ */
+
+/* ============================================================
+   Responsive & Browser-Zoom Coherent Reflow (1280px..1920px & 80%..150%)
+   ============================================================ */
+
+@media (max-width: 1280px) {
+    .main .block-container {
+        padding-inline: clamp(0.75rem, 2vw, 1.5rem) !important;
+    }
+    .arabico-feature-card {
+        padding: 18px 16px;
+        min-height: 132px;
+    }
+    .auth-showcase-panel {
+        padding: 28px 24px;
+        min-height: 380px;
+    }
+}
+
+@media (max-width: 960px) {
+    .main .block-container {
+        padding-inline: 0.85rem !important;
+        padding-top: 0.65rem !important;
+    }
+    .arabico-user-bubble {
+        max-width: 94%;
+    }
+    .auth-showcase-panel {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,780 @@
+{
+  "benchmark_metadata": {
+    "benchmark_name": "ArabicDoc Intelligence Information Retrieval Benchmark (ADIRB-2026)",
+    "description": "Ground-truth evaluation benchmark for Arabic document search across Exact Lexical, Dense Semantic, and Hybrid ranking modes.",
+    "version": "1.0.0",
+    "queries": [
+      {
+        "query_id": "Q1",
+        "query": "الذكاء الاصطناعي والتعلم العميق",
+        "type": "exact_lexical",
+        "description": "Direct title and keyword search for artificial intelligence and deep learning",
+        "target_keywords": [
+          "الذكاء الاصطناعي",
+          "التعلم العميق",
+          "الشبكات العصبية"
+        ],
+        "expected_document_titles": [
+          "الذكاء الاصطناعي والتعلم العميق",
+          "بحث متقدم في الذكاء الاصطناعي وتطبيقاته"
+        ]
+      },
+      {
+        "query_id": "Q2",
+        "query": "محاكاة القدرات الذهنية البشرية والشبكات العصبية الاصطناعية",
+        "type": "semantic_paraphrase",
+        "description": "Semantic paraphrase for cognitive simulation and artificial neural networks",
+        "target_keywords": [
+          "محاكاة",
+          "الذهنية",
+          "البشرية",
+          "الشبكات العصبية",
+          "الذكاء"
+        ],
+        "expected_document_titles": [
+          "الذكاء الاصطناعي والتعلم العميق",
+          "بحث متقدم في الذكاء الاصطناعي وتطبيقاته"
+        ]
+      },
+      {
+        "query_id": "Q3",
+        "query": "معالجة اللغات الطبيعية وفهم النصوص العربية",
+        "type": "exact_lexical",
+        "description": "Direct search for Arabic natural language processing and text comprehension",
+        "target_keywords": [
+          "اللغات الطبيعية",
+          "معالجة",
+          "النصوص العربية",
+          "استرجاع"
+        ],
+        "expected_document_titles": [
+          "معالجة اللغات الطبيعية",
+          "تقرير مختلط معالجة اللغات الطبيعية",
+          "البحث الدلالي واسترجاع المعلومات"
+        ]
+      },
+      {
+        "query_id": "Q4",
+        "query": "تحليل المشاعر واستخلاص المعاني الدلالية والترجمة الآلية",
+        "type": "semantic_paraphrase",
+        "description": "Semantic conceptual query for NLP applications (sentiment, semantics, machine translation)",
+        "target_keywords": [
+          "تحليل المشاعر",
+          "الترجمة",
+          "الدلالية",
+          "المعاني",
+          "اللغات"
+        ],
+        "expected_document_titles": [
+          "معالجة اللغات الطبيعية",
+          "تقرير مختلط معالجة اللغات الطبيعية",
+          "البحث الدلالي واسترجاع المعلومات"
+        ]
+      },
+      {
+        "query_id": "Q5",
+        "query": "التعرف الضوئي على الحروف العربية OCR والوثائق الممسوحة",
+        "type": "ocr_extracted",
+        "description": "Search targeting OCR pipelines, scanned PDFs, and optical character recognition",
+        "target_keywords": [
+          "التعرف الضوئي",
+          "الحروف",
+          "الممسوحة",
+          "OCR",
+          "Tesseract"
+        ],
+        "expected_document_titles": [
+          "التعرف الضوئي على الحروف",
+          "وثيقة ممسوحة التعرف الضوئي على الحروف",
+          "تقرير مختلط معالجة اللغات الطبيعية"
+        ]
+      },
+      {
+        "query_id": "Q6",
+        "query": "استخراج النصوص من الصور والمستندات الورقية الرقمية",
+        "type": "semantic_paraphrase",
+        "description": "Paraphrase query for extracting text from images and digitized paper documents",
+        "target_keywords": [
+          "استخراج النصوص",
+          "الصور",
+          "الورقية",
+          "الممسوحة",
+          "الضوئي"
+        ],
+        "expected_document_titles": [
+          "التعرف الضوئي على الحروف",
+          "وثيقة ممسوحة التعرف الضوئي على الحروف",
+          "تقرير مختلط معالجة اللغات الطبيعية"
+        ]
+      },
+      {
+        "query_id": "Q7",
+        "query": "البحث الدلالي واسترجاع المعلومات المتجهية",
+        "type": "exact_lexical",
+        "description": "Direct query on vector semantic search and information retrieval",
+        "target_keywords": [
+          "البحث الدلالي",
+          "استرجاع المعلومات",
+          "المتجهات",
+          "التضمين"
+        ],
+        "expected_document_titles": [
+          "البحث الدلالي واسترجاع المعلومات",
+          "ورقة علمية البحث الدلالي واسترجاع المعلومات"
+        ]
+      },
+      {
+        "query_id": "Q8",
+        "query": "التمثيل المتجهي للكلمات وحساب تشابه جيب التمام Cosine Similarity",
+        "type": "conceptual",
+        "description": "Technical query on vector embeddings and cosine similarity metric",
+        "target_keywords": [
+          "التمثيل المتجهي",
+          "جيب التمام",
+          "تشابه",
+          "التضمين",
+          "Cosine"
+        ],
+        "expected_document_titles": [
+          "البحث الدلالي واسترجاع المعلومات",
+          "ورقة علمية البحث الدلالي واسترجاع المعلومات"
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "Exact": {
+      "mean_p@1": 0.875,
+      "mean_p@3": 0.625,
+      "mean_p@5": 0.575,
+      "mean_r@1": 0.2822368421052632,
+      "mean_r@3": 0.33421052631578946,
+      "mean_r@5": 0.3861842105263158,
+      "mean_f1@1": 0.3113095238095238,
+      "mean_f1@3": 0.2707509881422925,
+      "mean_f1@5": 0.29958333333333337,
+      "mean_mrr": 0.875,
+      "mean_latency_ms": 61.45823001861572
+    },
+    "Semantic": {
+      "mean_p@1": 0.75,
+      "mean_p@3": 0.6666666666666666,
+      "mean_p@5": 0.65,
+      "mean_r@1": 0.2756578947368421,
+      "mean_r@3": 0.3401315789473684,
+      "mean_r@5": 0.40460526315789475,
+      "mean_f1@1": 0.2988095238095238,
+      "mean_f1@3": 0.2811264822134387,
+      "mean_f1@5": 0.32916666666666666,
+      "mean_mrr": 0.8125,
+      "mean_latency_ms": 129.60407137870789
+    },
+    "Hybrid": {
+      "mean_p@1": 0.75,
+      "mean_p@3": 0.5833333333333334,
+      "mean_p@5": 0.55,
+      "mean_r@1": 0.2756578947368421,
+      "mean_r@3": 0.32763157894736844,
+      "mean_r@5": 0.3796052631578947,
+      "mean_f1@1": 0.2988095238095238,
+      "mean_f1@3": 0.25938735177865613,
+      "mean_f1@5": 0.2891666666666667,
+      "mean_mrr": 0.8125,
+      "mean_latency_ms": 116.32132530212402
+    }
+  },
+  "detailed_queries": [
+    {
+      "query_id": "Q1",
+      "query": "الذكاء الاصطناعي والتعلم العميق",
+      "type": "exact_lexical",
+      "total_relevant_in_corpus": 19,
+      "modes": {
+        "Exact": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05263157894736842,
+            "3": 0.15789473684210525,
+            "5": 0.2631578947368421
+          },
+          "f1_at_k": {
+            "1": 0.1,
+            "3": 0.2727272727272727,
+            "5": 0.4166666666666667
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 58.59,
+          "top_result": "مقدمة في الذكاء الاصطناعي والتعلم العميق",
+          "top_score": "100%"
+        },
+        "Semantic": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05263157894736842,
+            "3": 0.15789473684210525,
+            "5": 0.2631578947368421
+          },
+          "f1_at_k": {
+            "1": 0.1,
+            "3": 0.2727272727272727,
+            "5": 0.4166666666666667
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 114.46,
+          "top_result": "مقدمة في الذكاء الاصطناعي والتعلم العميق",
+          "top_score": "71.8%"
+        },
+        "Hybrid": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05263157894736842,
+            "3": 0.15789473684210525,
+            "5": 0.2631578947368421
+          },
+          "f1_at_k": {
+            "1": 0.1,
+            "3": 0.2727272727272727,
+            "5": 0.4166666666666667
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 108.99,
+          "top_result": "مقدمة في الذكاء الاصطناعي والتعلم العميق",
+          "top_score": "83.1%"
+        }
+      }
+    },
+    {
+      "query_id": "Q2",
+      "query": "محاكاة القدرات الذهنية البشرية والشبكات العصبية الاصطناعية",
+      "type": "semantic_paraphrase",
+      "total_relevant_in_corpus": 19,
+      "modes": {
+        "Exact": {
+          "retrieved_count": 18,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05263157894736842,
+            "3": 0.15789473684210525,
+            "5": 0.2631578947368421
+          },
+          "f1_at_k": {
+            "1": 0.1,
+            "3": 0.2727272727272727,
+            "5": 0.4166666666666667
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 58.25,
+          "top_result": "مقدمة في الذكاء الاصطناعي والتعلم العميق",
+          "top_score": "80.0%"
+        },
+        "Semantic": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05263157894736842,
+            "3": 0.15789473684210525,
+            "5": 0.2631578947368421
+          },
+          "f1_at_k": {
+            "1": 0.1,
+            "3": 0.2727272727272727,
+            "5": 0.4166666666666667
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 134.81,
+          "top_result": "مقدمة في الذكاء الاصطناعي والتعلم العميق",
+          "top_score": "56.2%"
+        },
+        "Hybrid": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05263157894736842,
+            "3": 0.15789473684210525,
+            "5": 0.2631578947368421
+          },
+          "f1_at_k": {
+            "1": 0.1,
+            "3": 0.2727272727272727,
+            "5": 0.4166666666666667
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 143.83,
+          "top_result": "مقدمة في الذكاء الاصطناعي والتعلم العميق",
+          "top_score": "65.7%"
+        }
+      }
+    },
+    {
+      "query_id": "Q3",
+      "query": "معالجة اللغات الطبيعية وفهم النصوص العربية",
+      "type": "exact_lexical",
+      "total_relevant_in_corpus": 20,
+      "modes": {
+        "Exact": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05,
+            "3": 0.15,
+            "5": 0.25
+          },
+          "f1_at_k": {
+            "1": 0.09523809523809523,
+            "3": 0.2608695652173913,
+            "5": 0.4
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 65.67,
+          "top_result": "مقدمة في الذكاء الاصطناعي والتعلم العميق",
+          "top_score": "73.3%"
+        },
+        "Semantic": {
+          "retrieved_count": 20,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05,
+            "3": 0.15,
+            "5": 0.25
+          },
+          "f1_at_k": {
+            "1": 0.09523809523809523,
+            "3": 0.2608695652173913,
+            "5": 0.4
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 145.86,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "42.8%"
+        },
+        "Hybrid": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05,
+            "3": 0.15,
+            "5": 0.25
+          },
+          "f1_at_k": {
+            "1": 0.09523809523809523,
+            "3": 0.2608695652173913,
+            "5": 0.4
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 100.68,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "52.7%"
+        }
+      }
+    },
+    {
+      "query_id": "Q4",
+      "query": "تحليل المشاعر واستخلاص المعاني الدلالية والترجمة الآلية",
+      "type": "semantic_paraphrase",
+      "total_relevant_in_corpus": 20,
+      "modes": {
+        "Exact": {
+          "retrieved_count": 1,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 0.05,
+            "3": 0.05,
+            "5": 0.05
+          },
+          "f1_at_k": {
+            "1": 0.09523809523809523,
+            "3": 0.08695652173913045,
+            "5": 0.08000000000000002
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 52.32,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "55.0%"
+        },
+        "Semantic": {
+          "retrieved_count": 20,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05,
+            "3": 0.15,
+            "5": 0.25
+          },
+          "f1_at_k": {
+            "1": 0.09523809523809523,
+            "3": 0.2608695652173913,
+            "5": 0.4
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 103.56,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "36.8%"
+        },
+        "Hybrid": {
+          "retrieved_count": 1,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 0.05,
+            "3": 0.05,
+            "5": 0.05
+          },
+          "f1_at_k": {
+            "1": 0.09523809523809523,
+            "3": 0.08695652173913045,
+            "5": 0.08000000000000002
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 99.13,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "44.1%"
+        }
+      }
+    },
+    {
+      "query_id": "Q5",
+      "query": "التعرف الضوئي على الحروف العربية OCR والوثائق الممسوحة",
+      "type": "ocr_extracted",
+      "total_relevant_in_corpus": 1,
+      "modes": {
+        "Exact": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "f1_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "reciprocal_rank": 0.0,
+          "latency_ms": 50.96,
+          "top_result": "مقدمة في الذكاء الاصطناعي والتعلم العميق",
+          "top_score": "58.8%"
+        },
+        "Semantic": {
+          "retrieved_count": 2,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "f1_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "reciprocal_rank": 0.0,
+          "latency_ms": 94.02,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "40.1%"
+        },
+        "Hybrid": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "f1_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "reciprocal_rank": 0.0,
+          "latency_ms": 97.9,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "45.8%"
+        }
+      }
+    },
+    {
+      "query_id": "Q6",
+      "query": "استخراج النصوص من الصور والمستندات الورقية الرقمية",
+      "type": "semantic_paraphrase",
+      "total_relevant_in_corpus": 19,
+      "modes": {
+        "Exact": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.05263157894736842,
+            "3": 0.15789473684210525,
+            "5": 0.2631578947368421
+          },
+          "f1_at_k": {
+            "1": 0.1,
+            "3": 0.2727272727272727,
+            "5": 0.4166666666666667
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 60.89,
+          "top_result": "مقدمة في الذكاء الاصطناعي والتعلم العميق",
+          "top_score": "70.0%"
+        },
+        "Semantic": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.6666666666666666,
+            "5": 0.8
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.10526315789473684,
+            "5": 0.21052631578947367
+          },
+          "f1_at_k": {
+            "1": 0.0,
+            "3": 0.18181818181818182,
+            "5": 0.3333333333333333
+          },
+          "reciprocal_rank": 0.5,
+          "latency_ms": 106.2,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "50.7%"
+        },
+        "Hybrid": {
+          "retrieved_count": 19,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.6666666666666666,
+            "5": 0.8
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.10526315789473684,
+            "5": 0.21052631578947367
+          },
+          "f1_at_k": {
+            "1": 0.0,
+            "3": 0.18181818181818182,
+            "5": 0.3333333333333333
+          },
+          "reciprocal_rank": 0.5,
+          "latency_ms": 102.28,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "56.4%"
+        }
+      }
+    },
+    {
+      "query_id": "Q7",
+      "query": "البحث الدلالي واسترجاع المعلومات المتجهية",
+      "type": "exact_lexical",
+      "total_relevant_in_corpus": 1,
+      "modes": {
+        "Exact": {
+          "retrieved_count": 1,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "f1_at_k": {
+            "1": 1.0,
+            "3": 0.5,
+            "5": 0.33333333333333337
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 55.04,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "71.0%"
+        },
+        "Semantic": {
+          "retrieved_count": 20,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "f1_at_k": {
+            "1": 1.0,
+            "3": 0.5,
+            "5": 0.33333333333333337
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 113.12,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "64.1%"
+        },
+        "Hybrid": {
+          "retrieved_count": 1,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "f1_at_k": {
+            "1": 1.0,
+            "3": 0.5,
+            "5": 0.33333333333333337
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 117.16,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "66.9%"
+        }
+      }
+    },
+    {
+      "query_id": "Q8",
+      "query": "التمثيل المتجهي للكلمات وحساب تشابه جيب التمام Cosine Similarity",
+      "type": "conceptual",
+      "total_relevant_in_corpus": 1,
+      "modes": {
+        "Exact": {
+          "retrieved_count": 1,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "f1_at_k": {
+            "1": 1.0,
+            "3": 0.5,
+            "5": 0.33333333333333337
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 89.95,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "61.7%"
+        },
+        "Semantic": {
+          "retrieved_count": 20,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "f1_at_k": {
+            "1": 1.0,
+            "3": 0.5,
+            "5": 0.33333333333333337
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 224.79,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "50.1%"
+        },
+        "Hybrid": {
+          "retrieved_count": 1,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "f1_at_k": {
+            "1": 1.0,
+            "3": 0.5,
+            "5": 0.33333333333333337
+          },
+          "reciprocal_rank": 1.0,
+          "latency_ms": 160.6,
+          "top_result": "تقنيات استرجاع المعلومات والبحث الدلالي الحديث",
+          "top_score": "54.7%"
+        }
+      }
+    }
+  ]
+}

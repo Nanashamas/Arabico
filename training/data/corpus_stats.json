@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "arcd_pairs": 1393,
+  "arcd_unique_passages": 460,
+  "wikipedia_articles": 350,
+  "total_documents_saved": 810,
+  "train_pairs": 1391,
+  "val_pairs": 176,
+  "test_pairs": 176,
+  "zero_passage_leakage_verified": true,
+  "raw_docs_dir": "C:\\Users\\LENOVO\\Desktop\\ArabicDoc_Intelligence\\data\\training_docs"
+}
