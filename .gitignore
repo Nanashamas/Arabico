@@ -41,7 +41,9 @@ storage/arabic_doc.db-shm
 # Regenerable Raw Scraped Training Corpus (reproducible via training/prepare_arabic_corpus.py)
 data/training_docs/
 
-# Scratch, Caches & Temporary Files
+# Scratch, Caches, Presentation Prep & Temporary Files
+Arabico_Presentation_Content.md
+frontend/presentation_guide.py
 scratch/
 .cache/
 .pytest_cache/
